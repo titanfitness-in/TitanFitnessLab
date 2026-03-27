@@ -23,11 +23,10 @@ export function About() {
             className="relative"
           >
             <div className="aspect-[4/5] rounded-lg overflow-hidden border border-white/10 relative z-10">
-              {/* athlete lifting weights focused portrait */}
               <img
-                src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?q=80&w=2070&auto=format&fit=crop"
-                alt="Athlete training"
-                className="w-full h-full object-cover"
+                src={`${import.meta.env.BASE_URL}images/abhishek-about.jpg`}
+                alt="Abhishek Manogna - Head Coach & Founder"
+                className="w-full h-full object-cover object-top"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-transparent to-transparent" />
             </div>
