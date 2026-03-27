@@ -7,48 +7,45 @@ export function Contact() {
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
 
     const form = e.target as HTMLFormElement;
-    const data = {
-      name: (form.elements.namedItem("name") as HTMLInputElement).value,
-      phone: (form.elements.namedItem("phone") as HTMLInputElement).value,
-      email: (form.elements.namedItem("email") as HTMLInputElement).value,
-      interest: (form.elements.namedItem("interest") as HTMLSelectElement).value,
-      message: (form.elements.namedItem("message") as HTMLTextAreaElement).value,
+    const name = (form.elements.namedItem("name") as HTMLInputElement).value;
+    const phone = (form.elements.namedItem("phone") as HTMLInputElement).value;
+    const email = (form.elements.namedItem("email") as HTMLInputElement).value;
+    const interest = (form.elements.namedItem("interest") as HTMLSelectElement).value;
+    const message = (form.elements.namedItem("message") as HTMLTextAreaElement).value;
+
+    const interestLabels: Record<string, string> = {
+      general: "General Membership",
+      personal: "Personal Training",
+      weightloss: "Weight Loss Program",
+      online: "Online Coaching",
     };
 
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
-      });
-      const json = await res.json();
-      if (json.success) {
-        toast({
-          title: "Message Sent!",
-          description: "One of our fitness experts will contact you shortly.",
-        });
-        form.reset();
-      } else {
-        toast({
-          title: "Something went wrong",
-          description: json.error ?? "Please try again or call us directly.",
-          variant: "destructive",
-        });
-      }
-    } catch {
-      toast({
-        title: "Network error",
-        description: "Please check your connection and try again.",
-        variant: "destructive",
-      });
-    } finally {
-      setIsSubmitting(false);
-    }
+    const waMessage = [
+      `Hi Titan's Fitness! I'd like to enquire about joining.`,
+      ``,
+      `*Name:* ${name}`,
+      `*Phone:* ${phone || "—"}`,
+      `*Email:* ${email}`,
+      `*Interested in:* ${interestLabels[interest] ?? interest}`,
+      message ? `*Message:* ${message}` : null,
+    ]
+      .filter(Boolean)
+      .join("\n");
+
+    const waUrl = `https://wa.me/916360831148?text=${encodeURIComponent(waMessage)}`;
+    window.open(waUrl, "_blank");
+
+    form.reset();
+    setIsSubmitting(false);
+    toast({
+      title: "Opening WhatsApp",
+      description: "Your enquiry is ready to send via WhatsApp.",
+    });
   };
 
   return (
@@ -205,7 +202,7 @@ export function Contact() {
                 {isSubmitting ? (
                   <span className="w-6 h-6 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
                 ) : (
-                  "Send Message"
+                  "Send via WhatsApp"
                 )}
               </button>
             </form>
