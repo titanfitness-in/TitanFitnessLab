@@ -1,0 +1,21 @@
+packages:
+  "framer-motion": "For high-performance, smooth scroll-triggered animations and page transitions essential for a premium feel"
+  "lucide-react": "For beautiful, consistent iconography across the application"
+  "clsx": "Utility for conditionally joining classNames together"
+  "tailwind-merge": "Utility to safely merge Tailwind CSS classes"
+
+images:
+  - path: "artifacts/gym-website/public/images/titan-logo.png"
+    description: "A bold, modern, athletic logo mark for 'Titan Fitness' featuring a stylized 'T' integrated with a subtle dumbbell or shield motif, bright orange on a transparent background, minimalist vector style"
+    aspect_ratio: "1:1"
+  - path: "artifacts/gym-website/public/images/texture-noise.png"
+    description: "Subtle dark grit/noise texture overlay, nearly black with very faint grey speckles, used for adding depth to dark backgrounds"
+    aspect_ratio: "16:9"
+  - path: "artifacts/gym-website/public/images/orange-glow.png"
+    description: "Abstract soft bright orange gradient radial glow on a transparent background, used for subtle atmospheric lighting behind components"
+    aspect_ratio: "1:1"
+
+notes:
+  - This is a frontend-only marketing site for a gym.
+  - Smooth scrolling is implemented natively and enhanced with Framer Motion for section reveals.
+  - Using Unsplash for realistic gym photography as this is a public-facing marketing landing page where lifestyle imagery is critical.
