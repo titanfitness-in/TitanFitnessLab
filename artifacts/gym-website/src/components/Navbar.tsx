@@ -52,7 +52,7 @@ export function Navbar() {
             <img 
               src={`${import.meta.env.BASE_URL}images/titan-logo-real.png`} 
               alt="Titan Fitness Logo" 
-              className="w-10 h-10 object-contain drop-shadow-[0_0_10px_rgba(249,85,39,0.5)] transition-transform duration-300 group-hover:scale-110"
+              className="w-16 h-16 object-contain drop-shadow-[0_0_10px_rgba(249,85,39,0.5)] transition-transform duration-300 group-hover:scale-110"
               onError={(e) => {
                 // Fallback icon if generation fails/delays
                 e.currentTarget.style.display = 'none';
