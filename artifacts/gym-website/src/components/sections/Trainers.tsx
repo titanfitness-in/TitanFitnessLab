@@ -5,7 +5,7 @@ const trainers = [
   {
     name: "Abhishek Manogna",
     role: "Head Coach & Founder",
-    image: "https://images.unsplash.com/photo-1567013127542-490d757e51fc?q=80&w=1974&auto=format&fit=crop", // confident fitness trainer portrait
+    image: `${import.meta.env.BASE_URL}images/abhishek-manogna.jpg`,
     specialty: "Bodybuilding & Comp Prep"
   },
   {

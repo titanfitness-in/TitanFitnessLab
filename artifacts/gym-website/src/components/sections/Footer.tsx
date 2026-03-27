@@ -12,7 +12,7 @@ export function Footer() {
           <div className="lg:col-span-1">
             <a href="#" className="flex items-center gap-2 mb-6">
                <img 
-                src={`${import.meta.env.BASE_URL}images/titan-logo.png`} 
+                src={`${import.meta.env.BASE_URL}images/titan-logo-real.png`} 
                 alt="Titan Fitness Logo" 
                 className="w-8 h-8 object-contain"
                 onError={(e) => {
