@@ -1,0 +1,12 @@
+[build]
+command = "pnpm install --frozen-lockfile && pnpm --filter @workspace/gym-website run build"
+publish = "artifacts/gym-website/dist/public"
+
+[build.environment]
+NODE_VERSION = "22"
+
+# Client-side routing (wouter)
+[[redirects]]
+from = "/*"
+to = "/index.html"
+status = 200
